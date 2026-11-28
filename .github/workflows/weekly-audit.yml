@@ -1,0 +1,49 @@
+name: Weekly Google Ads audit (demo)
+
+on:
+  schedule:
+    - cron: '30 3 * * 1'   # Monday 09:00 India time
+  workflow_dispatch:
+    inputs:
+      week:
+        description: 'Optional: replay a week from the demo data (its Monday, YYYY-MM-DD)'
+        required: false
+
+permissions:
+  contents: write   # to save the demo feed back to the repo
+
+concurrency:
+  group: weekly-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run tests
+        run: node tests/run_node.js
+
+      - name: Audit the demo week and post the summary
+        run: node bot/run.js
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DEMO_WEEK: ${{ github.event.inputs.week }}
+
+      # Runs even when posting failed, so the failed post shows on the demo feed.
+      - name: Save the demo feed
+        if: always()
+        run: |
+          git config user.name  "weekly-audit-bot"
+          git config user.email "weekly-audit-bot@users.noreply.github.com"
+          git add feed/feed.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Demo feed: weekly Google Ads audit"
+          git pull --rebase
+          git push
