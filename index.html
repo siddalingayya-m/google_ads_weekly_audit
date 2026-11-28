@@ -14,6 +14,12 @@
   header .tag { font-size: 12px; color: var(--muted); }
   header .right { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
   header select { font: inherit; color: var(--ink); padding: 4px 6px; border: 1px solid #C9D1DB; border-radius: 6px; background: #fff; }
+  .links { display: flex; gap: 8px; flex-wrap: wrap; width: 100%; align-items: center; }
+  .links a { font-size: 13px; text-decoration: none; color: var(--slate); border: 1px solid #C9D1DB; border-radius: 6px; padding: 4px 10px; white-space: nowrap; }
+  .links a.primary { background: var(--amber); border-color: var(--amber); color: #fff; font-weight: 700; }
+  .links a:hover { border-color: var(--slate); }
+  .links a.primary:hover { background: #92400E; }
+  .links .note { font-size: 12px; color: var(--muted); margin-left: auto; }
   #msg { font-size: 12px; color: var(--muted); }
   #msg.err { color: #A3261B; font-weight: 700; }
   #sheet { flex: 1; overflow: auto; }
@@ -58,6 +64,12 @@
       <label>Week <select id="week"></select></label>
       <button id="chatBtn" type="button" aria-pressed="false">💬 Chat message</button>
     </span>
+    <div class="links">
+      <a class="primary" href="https://docs.google.com/spreadsheets/d/1wP2iOrlV7H_XjNZ1JJvzb9-9XuYRKJjUDfycuv7nKtM/edit?usp=sharing" target="_blank" rel="noopener">Open the real Google Sheet ↗</a>
+      <a href="https://docs.google.com/spreadsheets/d/1wP2iOrlV7H_XjNZ1JJvzb9-9XuYRKJjUDfycuv7nKtM/copy" target="_blank" rel="noopener">Make your own copy</a>
+      <a href="https://github.com/siddalingayya-m/google_ads_weekly_audit" target="_blank" rel="noopener">Code on GitHub ↗</a>
+      <span class="note">All campaigns, numbers and names are made up (Brand Z demo data). A bot posts this audit to a demo Discord channel every Monday. Built with Claude by a performance marketer.</span>
+    </div>
   </header>
   <div id="chat" hidden></div>
   <div id="sheet"></div>
