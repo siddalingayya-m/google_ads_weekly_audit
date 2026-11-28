@@ -3,6 +3,7 @@
 **A weekly check of a Google Ads account that starts the review from "what to fix" instead of "what happened".**
 
 > Demo with made-up data. Every campaign, number and name here is invented.
+> **Live demo (no login):** [google-ads-weekly-audit-azure.vercel.app](https://google-ads-weekly-audit-azure.vercel.app): all six tabs, any week, and the weekly chat message
 > **Demo sheet:** _link added when the public sheet goes live_ · **Make a copy:** _same_ · **Weekly bot:** posts to Discord every Monday
 
 ![Scorecard tab](docs/screenshots/1_scorecard.jpg)
