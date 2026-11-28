@@ -1,0 +1,21 @@
+{
+  "updated": "2026-11-28T09:23:33.084Z",
+  "posts": [
+    {
+      "postedAt": "2026-11-28T09:23:33.084Z",
+      "runDate": "2026-11-28",
+      "weekStart": "2025-11-17",
+      "weekEnd": "2025-11-23",
+      "status": "sent",
+      "counts": {
+        "fix": 26,
+        "improve": 5,
+        "tidy": 19,
+        "note": 0
+      },
+      "parts": [
+        "🩺 **Google Ads Weekly Audit** · 17–23 Nov 2025\n🔴 26 fix now · 🟠 5 improve · 🟡 19 tidy up\nSpend ₹4,51,483 (▲ 1.2%) · Conv. 640.7 (▼ 2.7%) · CPA ₹705 (▲ 4.0%)\n\n**Top 3 fixes**\n1. 🔴 `Google_Generic_P1_C05` · losing on rank (Lost IS (rank) 57.5%)\n   ↳ Lift bids on the best keywords and fix ad relevance or the landing page\n2. 🔴 `Google_Generic_P1_C11` · losing on rank (Lost IS (rank) 55.0%)\n   ↳ same fix as above\n3. 🔴 `Google_Generic_P2_C06` · losing on rank (Lost IS (rank) 59.5%)\n   ↳ same fix as above\n…and 47 more on the 🚩 Findings tab."
+      ]
+    }
+  ]
+}
