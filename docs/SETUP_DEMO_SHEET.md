@@ -1,14 +1,6 @@
 # Set up the demo Google Sheet (about 15 minutes, once)
 
-You need a Google account and the files in this folder. You don't need any code skills.
-
-**Before you start, on your Mac:** open Terminal and run this once. It refreshes the data files and the script you'll paste:
-
-```bash
-cd ~/Documents/Career-Switch/portfolio-tools/09_google_ads_weekly_audit && ruby scripts/build.rb test
-```
-
-The last line should say **ALL TESTS PASS**.
+You need a Google account and the files in this repo. You don't need any code skills or a terminal: everything happens in Google Sheets and on GitHub.
 
 ## 1. Make the sheet and add the data
 1. Go to **sheets.new**. A blank Google Sheet opens. Name it **Google Ads Weekly Audit (demo)**.
@@ -29,7 +21,7 @@ The last line should say **ALL TESTS PASS**.
 ## 2. Add the script
 1. **Extensions → Apps Script.** A code editor opens in a new browser tab.
 2. Delete everything in `Code.gs`.
-3. On your Mac, open `apps-script/WeeklyAudit.gs` in TextEdit, select all (⌘A), copy (⌘C), and paste it into `Code.gs` (⌘V).
+3. Open `apps-script/WeeklyAudit.gs` on GitHub and click **Copy raw file** (the two-squares icon at the top right of the file). Then click inside `Code.gs` and paste (⌘V).
 4. Click **💾 Save**. Name the project **Weekly audit** if it asks.
 
 ## 3. First run
@@ -62,14 +54,15 @@ The webhook is saved privately for your Google account only. It is not in the sc
 3. Send both links to Claude. Claude puts them in `README.md` (where it now says "link added when the public sheet goes live").
 
 ## 7. Screenshots for the README
-In the sheet, press **⌘ Shift 4** and drag over the area you want. Your Mac saves the picture on the Desktop. Rename the pictures as below and put them in `docs/screenshots/`. Claude then swaps the README over to them; the current `.jpg` files are rough copies from the preview.
+In the sheet, press **⌘ Shift 4** and drag over the area you want. Your Mac saves the picture on the Desktop. Rename the pictures as below and put them in `docs/screenshots/`. The README shows them.
 
 | File | What to capture |
 |---|---|
 | `1_scorecard.png` | 🩺 Scorecard, from the title bar down to the ℹ️ Note line |
 | `2_findings.png` | 🚩 Findings, the title and the first ~15 rows |
-| `3_keywords.png` | 🔑 Keywords, the first ~25 rows, including the QS columns on the right |
-| `4_campaigns_and_chat.png` | 📣 Campaigns, all rows plus the total, and (if you set it up) the Discord message next to it |
+| `3_campaigns.png` | 📣 Campaigns, all rows plus the total |
+| `4_ad_groups.png` | 🧩 Ad Groups, all rows |
+| `5_keywords.png` | 🔑 Keywords, the first ~25 rows, including the QS columns on the right |
 
 ## If something goes wrong
 - **"Missing data tab …":** a data tab has a different name. Rename it to exactly `campaign_is_daily`, `search_daily`, `keywords_weekly`, `ads_per_adgroup`, `dim_campaigns` or `dim_tracking_codes`.

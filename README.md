@@ -4,9 +4,9 @@
 
 > Demo with made-up data. Every campaign, number and name here is invented.
 > **Live demo (no login):** [google-ads-weekly-audit-azure.vercel.app](https://google-ads-weekly-audit-azure.vercel.app): all six tabs, any week, and the weekly chat message
-> **Demo sheet:** _link added when the public sheet goes live_ · **Make a copy:** _same_ · **Weekly bot:** posts to Discord every Monday
+> **Demo Google Sheet:** [view](https://docs.google.com/spreadsheets/d/1wP2iOrlV7H_XjNZ1JJvzb9-9XuYRKJjUDfycuv7nKtM/edit?usp=sharing) · [make your own copy](https://docs.google.com/spreadsheets/d/1wP2iOrlV7H_XjNZ1JJvzb9-9XuYRKJjUDfycuv7nKtM/copy) (then use the 🩺 Weekly audit menu) · **Weekly bot:** posts to Discord every Monday
 
-![Scorecard tab](docs/screenshots/1_scorecard.jpg)
+![Scorecard tab](docs/screenshots/1_scorecard.png)
 
 ## The problem
 The weekly Google Ads review usually starts with three exports (campaigns, ad groups, keywords) and a lot of reading. The problems that cost money are in there, but they hide in plain sight:
@@ -66,12 +66,19 @@ Top 3 fixes
 ```
 
 ## Screenshots
-| | |
-|---|---|
-| ![Findings tab](docs/screenshots/2_findings.jpg) | ![Keywords tab](docs/screenshots/3_keywords.jpg) |
-| **🚩 Findings:** every problem, most serious first | **🔑 Keywords:** Quality Score, its parts and the weak spot |
-| ![Campaigns tab and chat message](docs/screenshots/4_campaigns_and_chat.jpg) | ![Scorecard tab](docs/screenshots/1_scorecard.jpg) |
-| **📣 Campaigns** with the weekly chat message | **🩺 Scorecard:** the week at a glance |
+All taken from the live demo Google Sheet.
+
+**🚩 Findings:** every problem, most serious first, with the evidence, the fix and the spend at stake
+![Findings tab](docs/screenshots/2_findings.png)
+
+**📣 Campaigns:** status, budget pacing, week-on-week change, colour scales and lost impression share
+![Campaigns tab](docs/screenshots/3_campaigns.png)
+
+**🧩 Ad Groups:** active ads, share of campaign spend, CTR compared with the campaign
+![Ad Groups tab](docs/screenshots/4_ad_groups.png)
+
+**🔑 Keywords:** Quality Score, its three parts and the weak spot to fix first
+![Keywords tab](docs/screenshots/5_keywords.png)
 
 ## How it works (simple version)
 1. **Fetch everything first.** Campaign, ad group and keyword numbers for this week and the week before are read in full before anything is written. If a step fails, the audit tabs keep last week's good version; only the Run Log gets a "failed" row and a failure alert goes to chat.
@@ -96,7 +103,7 @@ It runs in three places, all from the same code:
 
 ## Use it
 ### A. Try the demo sheet (no ad account needed)
-1. Open the demo sheet and choose **File → Make a copy**.
+1. Open the [make-a-copy link](https://docs.google.com/spreadsheets/d/1wP2iOrlV7H_XjNZ1JJvzb9-9XuYRKJjUDfycuv7nKtM/copy) and click **Make a copy** (or open the [view link](https://docs.google.com/spreadsheets/d/1wP2iOrlV7H_XjNZ1JJvzb9-9XuYRKJjUDfycuv7nKtM/edit?usp=sharing) and choose **File → Make a copy**).
 2. In your copy, open the **🩺 Weekly audit** menu → **Audit last full week** (or **Audit another week…**). Google asks you to allow the script the first time.
 3. Optional: **🩺 Weekly audit → Set chat webhook…** and paste your own Discord or Slack webhook. It is saved privately for you and is not copied with the sheet.
 
