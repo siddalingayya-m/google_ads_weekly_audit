@@ -126,18 +126,13 @@
   });
   weekSel.addEventListener('change', function () { run(weekSel.value); drawChat(); });
 
-  /* 💬 The weekly chat post for the week on screen, drawn roughly the way Discord shows it. */
-  var chatText = '', chat = document.getElementById('chat'), chatBtn = document.getElementById('chatBtn');
+  /* The bot's post for the week on screen, always visible in the Discord-style panel. */
+  var chatText = '', chat = document.getElementById('chat');
   function drawChat() {
-    if (chat.hidden) return;
     var body = esc(chatText).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>');
-    chat.innerHTML = '<div class="who">Weekly Audit bot<small>Today at 09:00</small></div>' + body +
-      '<div class="note">This is the message posted to Discord (or Slack) after each run. It changes with the week you pick.</div>';
+    chat.innerHTML = '<div class="avatar">🩺</div><div><div class="who">Weekly Audit bot<span class="badge">APP</span>' +
+      '<small>Monday at 09:00</small></div><div class="body">' + body + '</div></div>';
   }
-  chatBtn.addEventListener('click', function () {
-    chat.hidden = !chat.hidden;
-    chatBtn.setAttribute('aria-pressed', String(!chat.hidden));
-    drawChat();
-  });
   run('auto');
+  drawChat();
 })();

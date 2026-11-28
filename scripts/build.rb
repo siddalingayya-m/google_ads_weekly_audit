@@ -51,8 +51,9 @@ File.write(at.('preview/standalone.html'), page)
 site = page.sub('<title>Google Ads Weekly Audit · sheet preview</title>',
                 '<title>Google Ads Weekly Audit · live demo</title>')
            .sub('Preview of the Google Sheet · dummy data (Brand Z) · all 6 tabs · the Run Log fills up as you switch weeks',
-                'Live demo of the Google Sheet · made-up data (Brand Z) · pick a week, click the tabs, open 💬 Chat message')
-abort 'index.html: page text not found' if site == page
+                'Live demo of the Google Sheet · made-up data (Brand Z) · pick a week and click the tabs · the bot\'s Discord post sits alongside')
+           .gsub('src="../docs/', 'src="docs/')     # index.html sits in the top folder, next to docs/
+abort 'index.html: page text not found' if site == page || site.include?('src="../docs/')
 File.write(at.('index.html'), site)
 
 # 3. Paste-ready scripts (one file each, so setting up is a single paste)

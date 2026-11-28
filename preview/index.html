@@ -42,16 +42,33 @@
   .tab { font: 13px Arial, sans-serif; border: 0; background: transparent; padding: 9px 14px; color: var(--ink); cursor: pointer; white-space: nowrap; border-bottom: 3px solid transparent; }
   .tab.on { background: #fff; color: var(--amber); font-weight: 700; border-bottom-color: var(--amber); }
   .tab:disabled { color: #A9B2BC; cursor: not-allowed; }
-  #chatBtn { font: 13px Arial, sans-serif; border: 1px solid #C9D1DB; background: #fff; color: var(--ink); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
-  #chatBtn[aria-pressed="true"] { background: var(--slate); color: #fff; border-color: var(--slate); }
-  #chat { position: fixed; right: 16px; top: 56px; width: min(460px, calc(100vw - 32px)); max-height: calc(100vh - 120px); overflow: auto;
-    background: #313338; color: #DBDEE1; border-radius: 10px; box-shadow: 0 10px 30px rgba(15, 23, 42, .35); padding: 14px 16px; z-index: 20;
-    font: 14px/1.45 "gg sans", "Helvetica Neue", Arial, sans-serif; white-space: pre-wrap; }
-  #chat[hidden] { display: none; }
-  #chat .who { font-weight: 700; color: #F2F3F5; margin-bottom: 6px; white-space: normal; }
-  #chat .who small { font-weight: 400; color: #949BA4; margin-left: 6px; }
-  #chat code { background: #2B2D31; border-radius: 4px; padding: 0 4px; font-size: 13px; }
-  #chat .note { color: #949BA4; font-size: 12px; margin-top: 10px; white-space: normal; }
+  /* Sheet on the left, the bot's Discord channel on the right (always visible) */
+  .main { flex: 1; display: flex; min-height: 0; }
+  .work { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  #bot { width: 420px; flex: none; overflow: auto; background: #313338; color: #DBDEE1; border-left: 1px solid #1E1F22;
+    font: 14px/1.45 "gg sans", "Helvetica Neue", Arial, sans-serif; }
+  #bot .chan { position: sticky; top: 0; background: #313338; padding: 12px 16px; border-bottom: 1px solid #26282C; z-index: 1; }
+  #bot .chan b { color: #F2F3F5; font-size: 15px; }
+  #bot .chan b::before { content: '# '; color: #80848E; }
+  #bot .chan span { display: block; color: #949BA4; font-size: 12px; margin-top: 2px; }
+  #bot .msg { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 14px 16px; }
+  #bot .avatar { width: 40px; height: 40px; border-radius: 50%; background: #5865F2; display: grid; place-items: center; font-size: 20px; }
+  #bot .who { color: #F2F3F5; font-weight: 700; white-space: nowrap; }
+  #bot .who .badge { background: #5865F2; color: #fff; font-size: 10px; font-weight: 700; border-radius: 3px; padding: 1px 4px; margin-left: 4px; vertical-align: 1px; }
+  #bot .who small { color: #949BA4; font-weight: 400; margin-left: 6px; font-size: 12px; }
+  #bot .body { white-space: pre-wrap; overflow-wrap: anywhere; }
+  #bot code { background: #2B2D31; border-radius: 4px; padding: 0 4px; font-size: 13px; }
+  #bot .real { padding: 6px 16px 20px; border-top: 1px solid #26282C; }
+  #bot .real h3 { color: #F2F3F5; font-size: 14px; margin: 14px 0 4px; }
+  #bot .real p { color: #949BA4; font-size: 12px; margin: 0 0 10px; }
+  #bot .real img { width: 100%; border-radius: 8px; border: 1px solid #1E1F22; display: block; }
+  @media (max-width: 1000px) {
+    html, body { height: auto; }
+    .app { height: auto; }
+    .main { flex-direction: column; }
+    .work { height: 78vh; }
+    #bot { width: auto; border-left: 0; border-top: 4px solid #1E1F22; }
+  }
 </style>
 </head>
 <body>
@@ -62,7 +79,6 @@
     <span class="right">
       <span id="msg"></span>
       <label>Week <select id="week"></select></label>
-      <button id="chatBtn" type="button" aria-pressed="false">💬 Chat message</button>
     </span>
     <div class="links">
       <a class="primary" href="https://docs.google.com/spreadsheets/d/1wP2iOrlV7H_XjNZ1JJvzb9-9XuYRKJjUDfycuv7nKtM/edit?usp=sharing" target="_blank" rel="noopener">Open the real Google Sheet ↗</a>
@@ -71,9 +87,21 @@
       <span class="note">All campaigns, numbers and names are made up (Brand Z demo data). A bot posts this audit to a demo Discord channel every Monday. Built with Claude by a performance marketer.</span>
     </div>
   </header>
-  <div id="chat" hidden></div>
-  <div id="sheet"></div>
-  <nav id="tabs"></nav>
+  <div class="main">
+    <div class="work">
+      <div id="sheet"></div>
+      <nav id="tabs"></nav>
+    </div>
+    <aside id="bot" aria-label="The bot's Discord channel">
+      <div class="chan"><b>weekly-audit</b><span>What the bot posts to Discord every Monday. It changes with the week you pick.</span></div>
+      <div id="chat" class="msg"></div>
+      <div class="real">
+        <h3>The real thing</h3>
+        <p>A real post from the bot in the demo Discord channel (run on 28 Nov 2026, week 17–23 Nov 2025).</p>
+        <img src="../docs/screenshots/6_discord_post.png" alt="The Weekly Audit bot's post in the #weekly-audit Discord channel" loading="lazy">
+      </div>
+    </aside>
+  </div>
 </div>
 <!-- scripts/build.rb inlines these into standalone.html -->
 <script src="../src/settings.js"></script>

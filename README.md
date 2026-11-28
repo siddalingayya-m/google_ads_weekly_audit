@@ -65,6 +65,10 @@ Top 3 fixes
 ℹ️ 24–25 Oct hold 29% of the week's spend (₹1,34,714); their conversions can still rise.
 ```
 
+**The real thing:** a post from the bot in the demo Discord channel (week 17–23 Nov 2025):
+
+![The Weekly Audit bot's post in the #weekly-audit Discord channel](docs/screenshots/6_discord_post.png)
+
 ## Screenshots
 All taken from the live demo Google Sheet.
 
